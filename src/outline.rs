@@ -288,4 +288,14 @@ Summary: Devel
             ]
         );
     }
+
+    #[test]
+    fn folding_keeps_the_entry_after_an_empty_item() {
+        let d = doc(
+            "%changelog\n* Tue Dec 15 2026 A <a@b> - 1-2\n-\n\n* Sun Dec 13 2026 A <a@b> - 1-1\n- x\n",
+        );
+        let ranges: Vec<_> =
+            folding_ranges(&d).iter().map(|r| (r.start_line, r.end_line)).collect();
+        assert_eq!(ranges, [(0, 5), (1, 2), (4, 5)]);
+    }
 }
